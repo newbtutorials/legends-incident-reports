@@ -608,6 +608,32 @@
             if (!session) {
                 window.location.href = 'login.html';
             }
+            
+            const user = session.user;
+
+            const { data: profile, profileError } = await supabaseClient
+                .from('profiles')
+                .select('username, role')
+                .eq('id', user.id)
+                .single();
+
+            if (profileError || !profile) {
+                //document.getElementById('prousername').textContent = 'Administrator';
+                return;
+            }
+
+            const userRole = profile.role || 'user';
+            //document.getElementById('prousername').textContent = profile.username || 'Administrator';
+
+            if (userRole === 'user') {
+                window.location.href = './';
+            }
+            if (userRole === 'moderator') {
+                window.location.href = './';
+            }
+            if (userRole === 'admin') {
+                //document.getElementById('admin-section').style.display = 'block';
+            }
         }
         verifyAuth();
         
